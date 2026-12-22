@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAFWAN — Artisanal Matcha &amp; Coffee</title>
+  <meta name="description" content="Minuman artisanal modern dan berkelas: Matcha Latte, Coffee Dalgona, Americano, dan Aren Coffee dalam cup 400ml. Pesan langsung melalui WhatsApp atau kunjungi Instagram kami." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("safwan_theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Dedicated Overlay Layer for Glossy Bubble Click Effects -->
+  <div id="bubble-layer" aria-hidden="true"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span class="toast-dot"></span>
+    <span id="toast-message">Ditambahkan ke pesanan</span>
+  </div>
+
+  <!-- Header / Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a href="#beranda" class="brand" data-bubble="gold" aria-label="SAPWAN Beranda">
+        <img src="assets/logo.jpg" alt="Logo SAFWAN" class="brand-emblem brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name" data-brand-name>SAFWAN</span>
+          <span class="brand-sub">Atelier Minuman</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#beranda" class="nav-link active" data-bubble="pearl">Beranda</a>
+        <a href="#menu" class="nav-link" data-bubble="matcha">Menu</a>
+        <a href="#produk" class="nav-link" data-bubble="dalgona">Produk</a>
+        <a href="#kontak" class="nav-link" data-bubble="gold">Kontak</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" data-bubble="gold" aria-label="Ganti ke mode terang" title="Ganti mode gelap / terang">
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="4.5"></line>
+            <line x1="12" y1="19.5" x2="12" y2="22"></line>
+            <line x1="4.93" y1="4.93" x2="6.7" y2="6.7"></line>
+            <line x1="17.3" y1="17.3" x2="19.07" y2="19.07"></line>
+            <line x1="2" y1="12" x2="4.5" y2="12"></line>
+            <line x1="19.5" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="6.7" y2="17.3"></line>
+            <line x1="17.3" y1="6.7" x2="19.07" y2="4.93"></line>
+          </svg>
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="cart-trigger" id="cart-trigger" data-bubble="gold" aria-label="Buka keranjang pesanan">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-label">Pesanan</span>
+          <span class="cart-badge" id="cart-badge">0</span>
+        </button>
+
+        <button type="button" class="menu-toggle" id="menu-toggle" data-bubble="gold" aria-label="Buka menu navigasi" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav-backdrop" id="mobile-nav-backdrop"></div>
+  <aside class="mobile-nav" id="mobile-nav" aria-label="Menu navigasi seluler">
+    <div class="mobile-nav-header">
+      <span class="brand-name" data-brand-name>SAPWAN</span>
+      <button type="button" class="icon-close" id="mobile-nav-close" data-bubble="pearl" aria-label="Tutup menu">&times;</button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="#beranda" class="mobile-link" data-bubble="pearl"><span>01</span>Beranda</a>
+      <a href="#menu" class="mobile-link" data-bubble="matcha"><span>02</span>Menu Pilihan</a>
+      <a href="#produk" class="mobile-link" data-bubble="dalgona"><span>03</span>Produk Signature</a>
+      <a href="#kontak" class="mobile-link" data-bubble="gold"><span>04</span>Kontak Kami</a>
+    </nav>
+    <div class="mobile-nav-footer">
+      <a href="#" class="btn btn-gold btn-full js-wa-link" data-bubble="matcha" target="_blank" rel="noopener noreferrer">
+        Pesan via WhatsApp
+      </a>
+      <a href="#" class="btn btn-ghost-light btn-full js-ig-link" data-bubble="pearl" target="_blank" rel="noopener noreferrer">
+        Instagram <span data-ig-handle>@sapwan.drinks</span>
+      </a>
+    </div>
+  </aside>
+
+  <main>
+    <!-- Hero Section (Halaman Beranda) -->
+    <section class="hero" id="beranda">
+      <div class="hero-media">
+        <img src="assets/hero-drinks.jpg" alt="Matcha Latte, Coffee Dalgona, Americano, dan Aren Coffee karya SAFWAN di atas marmer gelap" class="hero-img" />
+        <div class="hero-overlay"></div>
+        <div class="hero-ambient-bubbles" aria-hidden="true">
+          <span class="ambient-bubble b1"></span>
+          <span class="ambient-bubble b2"></span>
+          <span class="ambient-bubble b3"></span>
+          <span class="ambient-bubble b4"></span>
+          <span class="ambient-bubble b5"></span>
+          <span class="ambient-bubble b6"></span>
+        </div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-copy reveal">
+          <div class="eyebrow eyebrow-gold">
+            <span class="eyebrow-line"></span>
+            <span>Artisanal Cold Drinks &middot; Crafted Daily</span>
+          </div>
+          <h1 class="hero-title">
+            Seni Rasa dalam<br />
+            <em>Setiap Tegukan.</em>
+          </h1>
+          <p class="hero-desc">
+            Empat kreasi dingin andalan: Matcha Latte, Coffee Dalgona, Americano, dan Aren Coffee.
+            Diracik segar dalam ukuran cup 400ml dengan takaran es batu sesuai selera Anda.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#menu" class="btn btn-gold btn-lg" data-bubble="gold">
+              <span>Lihat Menu</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#produk" class="btn btn-ghost-light btn-lg" data-bubble="fusion">
+              <span>Jelajahi Produk</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-highlights reveal">
+          <div class="highlight-item">
+            <span class="highlight-value">4 Varian</span>
+            <span class="highlight-label">Menu Signature</span>
+          </div>
+          <span class="highlight-divider" aria-hidden="true"></span>
+          <div class="highlight-item">
+            <span class="highlight-value">Cup 400ml</span>
+            <span class="highlight-label">Ukuran Pas &amp; Segar</span>
+          </div>
+          <span class="highlight-divider" aria-hidden="true"></span>
+          <div class="highlight-item">
+            <span class="highlight-value">Fresh Made</span>
+            <span class="highlight-label">Diracik Saat Dipesan</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#menu" class="scroll-cue" data-bubble="pearl" aria-label="Gulir ke menu">
+        <span class="scroll-cue-text">Gulir</span>
+        <span class="scroll-cue-line"></span>
+      </a>
+    </section>
+
+    <!-- Menu Section (Halaman Beranda untuk Melihat Menu) -->
+    <section class="section section-ivory" id="menu">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow eyebrow-dark">
+            <span class="eyebrow-line"></span>
+            <span>Koleksi Menu</span>
+            <span class="eyebrow-line"></span>
+          </div>
+          <h2 class="section-title">Daftar Menu <em>Pilihan</em></h2>
+          <p class="section-subtitle">
+            Dirancang dengan komposisi seimbang antara aroma matcha autentik, espresso kaya rasa,
+            dan kelembutan susu pilihan.
+          </p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter kategori menu">
+          <button type="button" class="filter-pill active" role="tab" aria-selected="true" data-filter="all" data-bubble="gold">Semua Menu</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="matcha" data-bubble="matcha">Matcha</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="dalgona" data-bubble="dalgona">Dalgona</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="coffee" data-bubble="aren">Kopi</button>
+        </div>
+
+        <!-- Dynamic Menu Grid rendered by JS -->
+        <div class="menu-grid" id="menu-grid"></div>
+
+        <div class="menu-footnote reveal">
+          <p>Semua minuman tersedia dalam ukuran <strong>Cup 400ml</strong> dengan pilihan <strong>Es Batu</strong> (Sedikit, Normal, atau Banyak).</p>
+          <button type="button" class="text-action-link" data-bubble="gold" id="scroll-to-products">
+            Lihat detail produk signature
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Products Section (Produk Utama) -->
+    <section class="section section-obsidian" id="produk">
+      <div class="container">
+        <div class="section-head section-head-light reveal">
+          <div class="eyebrow eyebrow-gold">
+            <span class="eyebrow-line"></span>
+            <span>Signature Collection</span>
+            <span class="eyebrow-line"></span>
+          </div>
+          <h2 class="section-title">Produk <em>Andalan</em> Kami</h2>
+          <p class="section-subtitle">
+            Empat kreasi ikonik yang paling dicintai pelanggan — diracik menggunakan bahan baku
+            terbaik dan teknik penuangan berlapis yang memanjakan mata maupun selera.
+          </p>
+        </div>
+
+        <!-- Product Showcase Cards rendered by JS -->
+        <div class="products-grid" id="products-grid"></div>
+      </div>
+    </section>
+
+    <!-- Craftsmanship Experience Strip -->
+    <section class="section section-emerald-band" aria-label="Standar kualitas kami">
+      <div class="container">
+        <div class="craft-grid reveal">
+          <article class="craft-card">
+            <span class="craft-num">01</span>
+            <h3>Matcha &amp; Kopi Pilihan</h3>
+            <p>Menggunakan bubuk matcha hijau cerah dan racikan espresso pilihan dengan aroma khas serta rasa seimbang di setiap tegukan.</p>
+          </article>
+          <article class="craft-card">
+            <span class="craft-num">02</span>
+            <h3>Dalgona &amp; Gula Aren Asli</h3>
+            <p>Foam kopi dalgona dikocok perlahan hingga lembut, dipadukan manis legit gula aren alami untuk karakter rasa yang hangat dan kaya.</p>
+          </article>
+          <article class="craft-card">
+            <span class="craft-num">03</span>
+            <h3>Cup 400ml &amp; Es Sesuai Selera</h3>
+            <p>Setiap pesanan diracik segar dalam cup 400ml yang praktis dan rapi dengan takaran es batu pilihan: sedikit, normal, atau banyak.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section (Bagian Kontak) -->
+    <section class="section section-ivory" id="kontak">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow eyebrow-dark">
+            <span class="eyebrow-line"></span>
+            <span>Hubungi Kami</span>
+            <span class="eyebrow-line"></span>
+          </div>
+          <h2 class="section-title">Pesan &amp; <em>Terhubung</em></h2>
+          <p class="section-subtitle">
+            Ingin memesan langsung, bertanya ketersediaan menu, atau kerja sama acara?
+            Tim kami siap merespons cepat melalui WhatsApp maupun Instagram.
+          </p>
+        </div>
+
+        <div class="contact-layout reveal">
+          <!-- Left: Direct Channels (WA & IG) -->
+          <div class="contact-channels">
+            <a href="#" class="channel-card channel-wa js-wa-link" target="_blank" rel="noopener noreferrer" data-bubble="matcha">
+              <div class="channel-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+              </div>
+              <div class="channel-body">
+                <span class="channel-tag">Respon Cepat &middot; Pemesanan Langsung</span>
+                <h3 class="channel-title">WhatsApp</h3>
+                <p class="channel-handle" data-wa-display>+62 812-3456-7890</p>
+              </div>
+              <span class="channel-arrow" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </span>
+            </a>
+
+            <a href="#" class="channel-card channel-ig js-ig-link" target="_blank" rel="noopener noreferrer" data-bubble="fusion">
+              <div class="channel-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </div>
+              <div class="channel-body">
+                <span class="channel-tag">Galeri, Promo &amp; Update Harian</span>
+                <h3 class="channel-title">Instagram</h3>
+                <p class="channel-handle" data-ig-handle>@sapwan.drinks</p>
+              </div>
+              <span class="channel-arrow" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </span>
+            </a>
+
+            <div class="store-meta-card">
+              <div class="meta-row">
+                <span class="meta-label">Jam Operasional</span>
+                <span class="meta-value" data-store-hours>Setiap Hari &middot; 10.00 – 22.00 WIB</span>
+              </div>
+              <div class="meta-divider"></div>
+              <div class="meta-row">
+                <span class="meta-label">Lokasi Outlet</span>
+                <span class="meta-value" data-store-location>Jl. Kemang Raya No. 28, Jakarta Selatan</span>
+              </div>
+              <div class="meta-divider"></div>
+              <div class="meta-row">
+                <span class="meta-label">Layanan</span>
+                <span class="meta-value">Takeaway &middot; Instant Delivery &middot; Event Bar</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Concierge Quick Order / Message Form -->
+          <div class="contact-form-card">
+            <div class="form-head">
+              <span class="eyebrow eyebrow-gold eyebrow-sm">
+                <span class="eyebrow-line"></span>
+                <span>Pesan Cepat</span>
+              </span>
+              <h3>Kirim Pesan ke WhatsApp</h3>
+              <p>Isi detail singkat di bawah ini, lalu kami arahkan otomatis ke chat WhatsApp Anda.</p>
+            </div>
+
+            <form id="contact-form" class="luxury-form" novalidate>
+              <div class="field-group">
+                <label for="customer-name">Nama Lengkap</label>
+                <input type="text" id="customer-name" name="name" placeholder="Contoh: Raka Pratama" required />
+              </div>
+
+              <div class="field-group">
+                <label for="drink-choice">Minuman Pilihan</label>
+                <select id="drink-choice" name="drink">
+                  <option value="Matcha Latte">Matcha Latte</option>
+                  <option value="Coffee Dalgona">Coffee Dalgona</option>
+                  <option value="Americano">Americano</option>
+                  <option value="Aren Coffee">Aren Coffee</option>
+                  <option value="Paket Lengkap 4 Varian">Paket Lengkap (4 Varian)</option>
+                  <option value="Pertanyaan / Kerja Sama Event">Pertanyaan / Kerja Sama Event</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="customer-note">Catatan Pesanan</label>
+                <textarea id="customer-note" name="note" rows="3" placeholder="Contoh: 2 cup Matcha Latte es sedikit, 1 Aren Coffee es normal..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-gold btn-full btn-lg" data-bubble="gold">
+                <span>Kirim via WhatsApp</span>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#beranda" class="brand" data-bubble="gold">
+            <svg class="brand-emblem" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="18" cy="18" r="16.5" stroke="currentColor" stroke-width="1" stroke-opacity="0.7" />
+              <path d="M12.5 22.5C12.5 16.5 18 11 18 11C18 11 23.5 16.5 23.5 22.5C23.5 25.5376 21.0376 28 18 28C14.9624 28 12.5 25.5376 12.5 22.5Z" stroke="currentColor" stroke-width="1.2" />
+              <circle cx="18" cy="22" r="2.2" fill="currentColor" fill-opacity="0.85" />
+            </svg>
+            <div class="brand-text">
+              <span class="brand-name" data-brand-name>SAPWAN</span>
+              <span class="brand-sub">Atelier Minuman</span>
+            </div>
+          </a>
+          <p class="footer-tagline">
+            Menghadirkan harmoni matcha latte, coffee dalgona, americano, dan aren coffee dengan sentuhan modern, elegan, dan berkelas.
+          </p>
+        </div>
+
+        <div class="footer-links-group">
+          <h4>Navigasi</h4>
+          <a href="#beranda" data-bubble="pearl">Beranda</a>
+          <a href="#menu" data-bubble="matcha">Daftar Menu</a>
+          <a href="#produk" data-bubble="dalgona">Produk Signature</a>
+          <a href="#kontak" data-bubble="gold">Kontak</a>
+        </div>
+
+        <div class="footer-links-group">
+          <h4>Terhubung</h4>
+          <a href="#" class="js-wa-link" target="_blank" rel="noopener noreferrer" data-bubble="matcha">WhatsApp</a>
+          <a href="#" class="js-ig-link" target="_blank" rel="noopener noreferrer" data-bubble="fusion">Instagram</a>
+          <span class="footer-muted" data-store-hours>10.00 – 22.00 WIB</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="year">2026</span> <span data-brand-name>SAPWAN</span>. Seluruh hak cipta dilindungi.</p>
+        <p class="footer-credit">Crafted with Matcha &amp; Velvet Foam</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Action Button -->
+  <a href="#" class="floating-wa js-wa-link" target="_blank" rel="noopener noreferrer" data-bubble="matcha" aria-label="Chat via WhatsApp">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+    </svg>
+  </a>
+
+  <!-- Product Customization Modal -->
+  <div class="modal-backdrop" id="product-modal-backdrop" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-product-title">
+      <button type="button" class="icon-close modal-close" id="modal-close" data-bubble="pearl" aria-label="Tutup detail produk">&times;</button>
+
+      <div class="modal-layout">
+        <div class="modal-media">
+          <img id="modal-img" src="" alt="" />
+          <span class="modal-badge" id="modal-badge"></span>
+        </div>
+
+        <div class="modal-body">
+          <span class="eyebrow eyebrow-gold eyebrow-sm" id="modal-category">Signature</span>
+          <h3 class="modal-title" id="modal-product-title">Nama Produk</h3>
+          <p class="modal-desc" id="modal-product-desc"></p>
+          <p class="modal-base-price" id="modal-price">Rp 0</p>
+
+          <div class="custom-group">
+            <span class="custom-label">Ukuran Cup</span>
+            <div class="option-pills" id="size-options">
+              <button type="button" class="option-pill active" data-value="400ml" data-extra="0" data-bubble="gold">Cup Kecil (400ml)</button>
+            </div>
+          </div>
+
+          <div class="custom-group" id="milk-group">
+            <span class="custom-label">Pilihan Susu</span>
+            <div class="option-pills" id="milk-options">
+              <button type="button" class="option-pill active" data-value="Fresh Milk" data-extra="0" data-bubble="pearl">Fresh Milk</button>
+            </div>
+          </div>
+
+          <div class="custom-group">
+            <span class="custom-label">Es Batu</span>
+            <div class="option-pills" id="ice-options">
+              <button type="button" class="option-pill" data-value="Sedikit Es" data-bubble="pearl">Sedikit</button>
+              <button type="button" class="option-pill active" data-value="Es Normal" data-bubble="gold">Normal</button>
+              <button type="button" class="option-pill" data-value="Banyak Es" data-bubble="matcha">Banyak</button>
+            </div>
+          </div>
+
+          <div class="modal-footer-bar">
+            <div class="qty-control" aria-label="Jumlah pesanan">
+              <button type="button" id="qty-minus" data-bubble="pearl" aria-label="Kurangi jumlah">&minus;</button>
+              <span id="qty-value">1</span>
+              <button type="button" id="qty-plus" data-bubble="gold" aria-label="Tambah jumlah">+</button>
+            </div>
+
+            <button type="button" class="btn btn-gold modal-add-btn" id="modal-add-cart" data-bubble="fusion">
+              Tambah &middot; <span id="modal-total-price">Rp 0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order / Cart Drawer -->
+  <div class="drawer-backdrop" id="cart-backdrop" aria-hidden="true"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Keranjang pesanan">
+    <div class="drawer-header">
+      <div>
+        <span class="eyebrow eyebrow-gold eyebrow-sm">Ringkasan</span>
+        <h3>Pesanan Anda</h3>
+      </div>
+      <button type="button" class="icon-close" id="cart-close" data-bubble="pearl" aria-label="Tutup keranjang">&times;</button>
+    </div>
+
+    <div class="drawer-body" id="cart-items-container">
+      <!-- Rendered dynamically by JS -->
+    </div>
+
+    <div class="drawer-footer">
+      <div class="drawer-total-row">
+        <span>Total Estimasi</span>
+        <strong id="cart-total-amount">Rp 0</strong>
+      </div>
+      <button type="button" class="btn btn-gold btn-full btn-lg" id="checkout-wa-btn" data-bubble="matcha">
+        <span>Pesan Sekarang via WhatsApp</span>
+      </button>
+      <button type="button" class="btn btn-clear-cart" id="clear-cart-btn" data-bubble="pearl">
+        Kosongkan Pesanan
+      </button>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
